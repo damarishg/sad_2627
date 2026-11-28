@@ -78,4 +78,81 @@ Para poder importar el certificado desde el Cliente a SRV-CA hay que usar a DMZ-
 
 Desde el cliente:
 
+### Paso C · En srv-ca: importar y firmar como client.
+
+
+
+## 1.5 Lista de revocación (CRL) inicial
+
+
+## 1.6 Qué se copia a cada máquina
+
+
+# Parte 2 · La pasarela dmz-vpn
+## 2.1 Instalar OpenVPN y activar el reenvío
+
+
+
+## 2.2 Colocar los ficheros
+
+
+## 2.3 Clave de protección del canal de control
+
+
+## 2.4 Configuración del servidor
+
+
+## 2.5 Arrancar y comprobar
+
+
+# Parte 3 · Cortafuegos mínimo en la pasarela
+
+# Parte 4 · El cliente
+## 4.1 Colocar los ficheros
+
+
+## 4.2 Configuración del cliente
+
+
+## 4.3 Conectar
+
+
+
+# Parte 5 · Comprobar que funciona
+
+
+# Parte 6 · Pruebas de ataque y defensa
+## 6.1 La ruta no es un control de acceso
+
+
+## 6.2 Qué ve un atacante en el cable
+
+
+
+## 6.3 Revocar un certificado
+
+
+
+# Parte 7 · Preguntas de reflexión
+## Un atacante roba tecnico01.key. ¿Qué puede hacer y qué le falta para entrar?
+
+
+## ¿Por qué ca.key no sale nunca de srv-ca? ¿Qué podría hacer alguien que la robara?
+
+
+## ¿Qué ocurre si la CRL caduca y nadie la renueva?
+
+
+## La ruta del túnel anunciaba toda la LAN. ¿Por qué eso no era un problema? ¿Qué lo habría convertido en uno?
+
+
+## Si cae la propia pasarela, ¿qué consigue el atacante y qué lo frena? Relaciona la respuesta con la DMZ y con los flujos que definiste en la Práctica 1.
+
+
+## Si firmaras el certificado del técnico con sign-req server en lugar de sign-req client, ¿qué podría hacer ese técnico que ahora no puede? ¿Qué mecanismo de OpenVPN lo impediría?
+
+
+
+
+ 
 
