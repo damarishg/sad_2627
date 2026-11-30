@@ -108,25 +108,67 @@ Envío certificados firmados desde SRV-CA a DMZ-VPN:
 
 <img width="955" height="125" alt="image" src="https://github.com/user-attachments/assets/7daa8705-01c1-4798-9dd8-9b9bf743d4be" />
 
+Crear issued y mover los archivos de /tmp/:
+
+```
+📌 cd ~/easy-rsa/pki && mkdir -p issued && cp /tmp/ca.crt . && mv /tmp/crl.pem . && mv /tmp/vpn-gw.crt issued/
+```
+
+Aplicar permisos:
+
+<img width="805" height="132" alt="image" src="https://github.com/user-attachments/assets/fe4281ec-59dd-49c7-9baf-e51c6f5c4bd1" />
+
+<img width="513" height="181" alt="image" src="https://github.com/user-attachments/assets/2d684baa-058d-4e87-8c4a-dbab1c3be268" />
+
+Descargar certificados en el cliente:
+
+<img width="821" height="156" alt="image" src="https://github.com/user-attachments/assets/9d9eaaa3-f670-4259-8a07-289ecedb905d" />
+
+Hacer lo mismo que en DMZ-VPN:
+
+<img width="795" height="315" alt="image" src="https://github.com/user-attachments/assets/d2f9c4f7-3d51-412e-8d45-d8df17e70484" />
+
 
 # Parte 2 · La pasarela dmz-vpn
 ## 2.1 Instalar OpenVPN y activar el reenvío
 
+<img width="886" height="147" alt="image" src="https://github.com/user-attachments/assets/d7f016bd-9596-4b4a-8235-1c7e2deb087c" />
+
+<img width="473" height="62" alt="image" src="https://github.com/user-attachments/assets/c8a9ea2a-2e7d-49e6-83b8-438de928650f" />
 
 
 ## 2.2 Colocar los ficheros
+Copiar:
 
+<img width="805" height="83" alt="image" src="https://github.com/user-attachments/assets/233e6484-fd51-4fda-8593-a4c3adbb7521" />
+
+Permisos:
+
+<img width="631" height="55" alt="image" src="https://github.com/user-attachments/assets/f8958fa7-f743-4e5a-ac10-97b3e82e146d" />
 
 ## 2.3 Clave de protección del canal de control
 
+<img width="588" height="85" alt="image" src="https://github.com/user-attachments/assets/8358e167-53c3-434d-a66c-23faefeca435" />
 
 ## 2.4 Configuración del servidor
 
+<img width="391" height="421" alt="image" src="https://github.com/user-attachments/assets/92c531f1-c179-4db4-847d-07d820ae122c" />
 
 ## 2.5 Arrancar y comprobar
 
+<img width="967" height="47" alt="image" src="https://github.com/user-attachments/assets/12565d6c-65bc-4a51-a128-190ae87bbe9f" />
+
+Estado:
+
+<img width="863" height="103" alt="image" src="https://github.com/user-attachments/assets/b31b0464-57d4-4ee1-a87f-e69e9ef178c5" />
+
+Puerto de escucha:
+
+<img width="963" height="50" alt="image" src="https://github.com/user-attachments/assets/ee0bbfac-a1de-45b3-b4e3-1d5d8bbc0c6c" />
 
 # Parte 3 · Cortafuegos mínimo en la pasarela
+
+<img width="837" height="322" alt="image" src="https://github.com/user-attachments/assets/f9f72bd3-8dd2-43ee-bff2-da44cbd9043c" />
 
 # Parte 4 · El cliente
 ## 4.1 Colocar los ficheros
