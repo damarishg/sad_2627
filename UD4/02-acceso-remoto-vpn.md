@@ -78,14 +78,35 @@ Para poder importar el certificado desde el Cliente a SRV-CA hay que usar a DMZ-
 
 Desde el cliente:
 
+<img width="871" height="72" alt="image" src="https://github.com/user-attachments/assets/7c1053d7-5cc5-4921-a0d5-a89c2032780a" />
+
+Desde SRV-CA:
+
+<img width="635" height="58" alt="image" src="https://github.com/user-attachments/assets/8c071bb8-2b1e-47b1-94e9-bf1a31a961e7" />
+
+
 ### Paso C · En srv-ca: importar y firmar como client.
+Importar la petición:
 
+<img width="722" height="40" alt="image" src="https://github.com/user-attachments/assets/49169d78-708a-4572-8465-97a6f03cc56c" />
 
+Firmar la petición:
+
+<img width="666" height="85" alt="image" src="https://github.com/user-attachments/assets/de889d07-8d56-41be-999b-cfff0030d607" />
 
 ## 1.5 Lista de revocación (CRL) inicial
 
+<img width="911" height="88" alt="image" src="https://github.com/user-attachments/assets/b728ceff-430c-4a5d-95ef-c41cb504dfc9" />
+
 
 ## 1.6 Qué se copia a cada máquina
+Comprobación del estado de DMZ-VPN:
+
+<img width="971" height="80" alt="image" src="https://github.com/user-attachments/assets/74d04577-b401-4aa9-8e47-8ff87a4e0c25" />
+
+Envío certificados firmados desde SRV-CA a DMZ-VPN:
+
+<img width="955" height="125" alt="image" src="https://github.com/user-attachments/assets/7daa8705-01c1-4798-9dd8-9b9bf743d4be" />
 
 
 # Parte 2 · La pasarela dmz-vpn
