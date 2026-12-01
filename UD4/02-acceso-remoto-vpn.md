@@ -193,6 +193,13 @@ Proteger las calves y comprobar los ficheros en el cliente:
 
 # Parte 5 · Comprobar que funciona
 
+<img width="795" height="290" alt="image" src="https://github.com/user-attachments/assets/08804e98-a69e-423a-9e33-c533d3822ea3" />
+
+<img width="655" height="205" alt="image" src="https://github.com/user-attachments/assets/c6ea824f-6448-45c3-b7ab-9ca372230702" />
+
+Desde el Cliente no hacia ping a SRV-HMI he tenido que añadir la ip de DMZ-VPN como gateway por defecto en SRV-HMI:
+
+<img width="533" height="103" alt="image" src="https://github.com/user-attachments/assets/0735a69e-7c0b-431e-8636-e752c0ff589b" />
 
 # Parte 6 · Pruebas de ataque y defensa
 ## 6.1 La ruta no es un control de acceso
