@@ -238,27 +238,48 @@ Conexión ssh:
 **Explicación:** En al interfaz externa, el tráfico viaja cifrado por OpenVPN (solo se observan paquetes UDP al puerto 1194 entre IPs externas), lo que garantiza la confidencialidad al ocultar los datos y la IP privada del HMI (10.0.20.30). Por el contrario en tun0 la pasarela DMZ-VPN ya ha descifrado los paquete para enrutarlos, dejando visibles las direcciones internas reales (10.8.0.2 -> 10.0.20.20) y las cabeceras SSH (puerto 22).
 
 ## 6.3 Revocar un certificado
+**Verify:**
 
+<img width="963" height="110" alt="image" src="https://github.com/user-attachments/assets/db6bd59a-1589-4883-a47a-384d92031ae8" />
 
+**pki/index.txt:**
+
+<img width="831" height="68" alt="image" src="https://github.com/user-attachments/assets/26617172-876e-43e3-8bad-397370c1a4cc" />
+
+**Envio crl.pem a DMZ-VPN:**
+
+SRV-CA:
+
+<img width="727" height="72" alt="image" src="https://github.com/user-attachments/assets/a8686781-a6e8-4aa4-9c4d-9a051465b512" />
+
+DMZ-VPN:
+
+<img width="1067" height="65" alt="image" src="https://github.com/user-attachments/assets/ab1851b7-f8dc-4d27-9448-95023c3aca93" />
+
+Conexión VPN:
+
+<img width="766" height="72" alt="image" src="https://github.com/user-attachments/assets/af6d8e54-40e4-4f92-afea-21ebaea5bc45" />
+
+<img width="970" height="116" alt="image" src="https://github.com/user-attachments/assets/e66665ab-af78-4843-9bae-c765deb7da44" />
 
 # Parte 7 · Preguntas de reflexión
-## Un atacante roba tecnico01.key. ¿Qué puede hacer y qué le falta para entrar?
+## 1-Un atacante roba tecnico01.key. ¿Qué puede hacer y qué le falta para entrar?
+Solo con esa clave no puede hacer  nada ni leer tráfico antiguo, porque en cada conexión se crean claves temporales nuevas. Para poder entrar le faltaría conseguir también el certificado del técnico, de la CA y la clave simétrica (ta.key) y el archivo de configuración, además de la contraseña si la calve estuviera protegida.
 
+## 2-¿Por qué ca.key no sale nunca de srv-ca? ¿Qué podría hacer alguien que la robara?
+En este caso es la llave maestra de toda la red, mantenerla aislada evita que la roben. Si un atacante la consiguiera, podría fabricar certificados falsos para entrar como usuario o hacerse pasar por DMZ-VPN.
 
-## ¿Por qué ca.key no sale nunca de srv-ca? ¿Qué podría hacer alguien que la robara?
+## 3- ¿Qué ocurre si la CRL caduca y nadie la renueva?
+Si caduca y nadie la renueva, OpenVPN bloquea por seguridad todas las conexiones nuevas y desconecta a los usuarios que ya estaban dentro cuando toca renovar la sesión, ya que no puede comprobar si algún certificado ha sido anulado.
 
+## 4- La ruta del túnel anunciaba toda la LAN. ¿Por qué eso no era un problema? ¿Qué lo habría convertido en uno?
+No era un problema porque enviar esa ruta solo le indica al cliente por dónde mandar los datos, pero el contrafuegos hace de filtro y solo deja pasar lo que tiene permiso. Se habría convertido en un fallo grave si el cortafuegos deja pasar lo que tiene permiso. Se habría convertido en un fallo grave si el cortafuegos dejara pasar todo el tráfico de la VPN hacia cualquier equipo de la red interna sin limitar direcciones ni puertos.
 
-## ¿Qué ocurre si la CRL caduca y nadie la renueva?
+## 5- Si cae la propia pasarela, ¿qué consigue el atacante y qué lo frena? Relaciona la respuesta con la DMZ y con los flujos que definiste en la Práctica 1.
+Conseguiría las claves de la pasarela (Server.key y ta.key), pudiendo espiar el tráfico de la VPN y moverse por la DMZ. Sin embargo, le frena no tener la llave maestra (ca.key) y el cortafuegos que mantiene aislada la MZ e impide saltar a la red interna salvo por los flujos y puertos permitidos.
 
-
-## La ruta del túnel anunciaba toda la LAN. ¿Por qué eso no era un problema? ¿Qué lo habría convertido en uno?
-
-
-## Si cae la propia pasarela, ¿qué consigue el atacante y qué lo frena? Relaciona la respuesta con la DMZ y con los flujos que definiste en la Práctica 1.
-
-
-## Si firmaras el certificado del técnico con sign-req server en lugar de sign-req client, ¿qué podría hacer ese técnico que ahora no puede? ¿Qué mecanismo de OpenVPN lo impediría?
-
+## 6- Si firmaras el certificado del técnico con sign-req server en lugar de sign-req client, ¿qué podría hacer ese técnico que ahora no puede? ¿Qué mecanismo de OpenVPN lo impediría?
+Podría montar una VPN falsa para hacerse pasar por el servidor y espiar a otros compañeros. PAra evitarlo, la opción remote-certs-tls client en la pasarela l e impide entrar como cliente, y en los equipos de los usuarios verifi-x509-name (junto con ta.key) freba el engaño al exigir que el servidor se llame exactamente vpn.torrent.local
 
 
 
