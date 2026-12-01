@@ -84,8 +84,8 @@ Reinicio y comprobación de OpenVPN:
 
 <img width="898" height="145" alt="image" src="https://github.com/user-attachments/assets/fc2f4745-58b6-44be-ac80-daf8df895d2b" />
 
-
-
+Ahora me pide un usuario y contraseña para poder acceder:
+<img width="472" height="117" alt="image" src="https://github.com/user-attachments/assets/c0e649ba-ec11-4673-b3b1-3d2e363260b2" />
 
 ## 3.2 Casos que deben fallar
 
