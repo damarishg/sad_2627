@@ -13,31 +13,76 @@
 
 ## 1.3 Declarar dmz-vpn como cliente RADIUS
 
+<img width="322" height="140" alt="image" src="https://github.com/user-attachments/assets/24139484-13ee-48cf-91ba-7485999fb106" />
+
+Secret = testing123 cambiado por la 2ª clave.
+
+Comprobación de sintaxis:
+
+<img width="336" height="38" alt="image" src="https://github.com/user-attachments/assets/d2731c96-b6d5-4883-b7bc-2cdb75584ab9" />
+
+
+<img width="326" height="55" alt="image" src="https://github.com/user-attachments/assets/1b2b7726-f23e-4253-a423-8f1af024f61e" />
 
 ## 1.4 Dar de alta usuarios
 
+<img width="447" height="42" alt="image" src="https://github.com/user-attachments/assets/e6a3fac4-e04f-4aef-9b51-d1395cce984a" />
+
+<img width="430" height="57" alt="image" src="https://github.com/user-attachments/assets/bf43b94d-4c0d-478d-9cf2-bbbdc5e6a989" />
+
+
 ## 1.5 Probar el servidor antes de conectar nada
+**Terminal 2:**
 
+<img width="330" height="45" alt="image" src="https://github.com/user-attachments/assets/2d6aafb1-b26a-4b57-9bf1-c8f3f6f0cca4" />
 
+**Prueba 1: Contraseña correcta**
+
+<img width="572" height="32" alt="image" src="https://github.com/user-attachments/assets/10dc7d28-2e3d-4696-8e0b-6b5a0feb1c07" />
+
+<img width="666" height="77" alt="image" src="https://github.com/user-attachments/assets/2eca8627-0549-497d-a829-dd4336333724" />
+
+**Prueba 2: Contraseña incorrecta**
+
+<img width="690" height="105" alt="image" src="https://github.com/user-attachments/assets/d4ae37a3-fd3c-4c3c-9a32-317ce76644f9" />
+
+**Prueba 3: Secreto incorrecto**
+
+<img width="577" height="48" alt="image" src="https://github.com/user-attachments/assets/ae957f13-1496-4f91-a9f7-ef84d8712f35" />
+
+<img width="376" height="50" alt="image" src="https://github.com/user-attachments/assets/0c7b7899-a2f4-4aaf-aba8-e41f41f9ec4a" />
 
 # Parte 2 · Conectar la pasarela con RADIUS
 ## 2.1 Instalar el plugin
 
+<img width="676" height="65" alt="image" src="https://github.com/user-attachments/assets/799fa20c-57e6-4b44-b950-4c12920be78d" />
 
 ## 2.2 Configurar el plugin
 
+<img width="492" height="256" alt="image" src="https://github.com/user-attachments/assets/c8b4a036-482a-48f6-a235-c4a794784653" />
 
+
+<img width="628" height="68" alt="image" src="https://github.com/user-attachments/assets/eacb845d-b269-438d-82b1-7a5b404610fc" />
 
 ## 2.3 Cambios en server.conf
 
+<img width="665" height="117" alt="image" src="https://github.com/user-attachments/assets/d17ce3e2-9e50-4692-a8e5-8ccaefa29653" />
+
+Reinicio y comprobación de OpenVPN:
+
+<img width="645" height="52" alt="image" src="https://github.com/user-attachments/assets/4bb23252-11f3-4aad-8ece-094f83008a1b" />
+
+<img width="705" height="50" alt="image" src="https://github.com/user-attachments/assets/2583e17b-fc2a-4517-8dd4-6a418b9e6d8b" />
 
 ## 2.4 Cambio en el cliente
 
-
-
+<img width="461" height="188" alt="image" src="https://github.com/user-attachments/assets/75d86659-f673-43f4-864a-b9b3861e20d1" />
 
 # Parte 3 · Conectar y comprobar
 ## 3.1 Conexión correcta
+**Cliente:**
+
+<img width="898" height="145" alt="image" src="https://github.com/user-attachments/assets/fc2f4745-58b6-44be-ac80-daf8df895d2b" />
 
 
 
