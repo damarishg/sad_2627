@@ -24,9 +24,11 @@ Inicialización de la PKI:
 <img width="426" height="90" alt="image" src="https://github.com/user-attachments/assets/d9636a4e-efb5-4298-a444-63aa99ddb365" />
 
 Common name:
+
 <img width="757" height="56" alt="image" src="https://github.com/user-attachments/assets/3a4e7701-d443-40a5-9557-af5041417f6a" />
 
 Comprobación de la PKI:
+
 <img width="955" height="148" alt="image" src="https://github.com/user-attachments/assets/03b50bf4-855c-47fb-aca0-73e48b2325bc" />
 
 <img width="576" height="288" alt="image" src="https://github.com/user-attachments/assets/a63b6427-50d3-406a-b50a-a2fa3ce27521" />
