@@ -173,13 +173,23 @@ Puerto de escucha:
 # Parte 4 · El cliente
 ## 4.1 Colocar los ficheros
 
+<img width="807" height="76" alt="image" src="https://github.com/user-attachments/assets/833e4faf-ca79-40e3-a59d-7d58eda6d105" />
+
+Enviar clave simétrica al cliente:
+
+<img width="842" height="45" alt="image" src="https://github.com/user-attachments/assets/e66c4174-25bd-4392-a2a2-b52744e0d5f5" />
+
+Proteger las calves y comprobar los ficheros en el cliente:
+
+<img width="815" height="161" alt="image" src="https://github.com/user-attachments/assets/87ed0282-b916-473f-8654-563a5c4817fc" />
 
 ## 4.2 Configuración del cliente
 
+<img width="710" height="52" alt="image" src="https://github.com/user-attachments/assets/c11bc5cd-c6cf-4e56-88db-1c1308e3b429" />
 
 ## 4.3 Conectar
 
-
+<img width="742" height="97" alt="image" src="https://github.com/user-attachments/assets/c5bb73d6-82b2-4e74-b91f-7cdab3013878" />
 
 # Parte 5 · Comprobar que funciona
 
