@@ -10,9 +10,11 @@ Paso 2: Instalar Easr-RSA
 <img width="375" height="35" alt="image" src="https://github.com/user-attachments/assets/05d61755-d7eb-44bb-a76b-bebe35f858b8" />
 
 Comprobación versión:
+
 <img width="413" height="72" alt="image" src="https://github.com/user-attachments/assets/1302c630-d9be-4975-9700-811f74c9e574" />
 
 Inicialización de la PKI:
+
 <img width="510" height="125" alt="image" src="https://github.com/user-attachments/assets/5a562199-5385-441a-b0e2-b093bc9601e1" />
 
 ## 1.2 Crear la CA
@@ -199,15 +201,41 @@ Proteger las calves y comprobar los ficheros en el cliente:
 
 Desde el Cliente no hacia ping a SRV-HMI he tenido que añadir la ip de DMZ-VPN como gateway por defecto en SRV-HMI:
 
-<img width="533" height="103" alt="image" src="https://github.com/user-attachments/assets/0735a69e-7c0b-431e-8636-e752c0ff589b" />
+<img width="543" height="90" alt="image" src="https://github.com/user-attachments/assets/6e4a62d0-8cea-41bd-be14-c1d229a78b20" />
+
+Conexión ssh:
+
+<img width="807" height="107" alt="image" src="https://github.com/user-attachments/assets/82a9524f-5f1e-4a3e-97d2-a8c8bea7caa2" />
+
+<img width="313" height="115" alt="image" src="https://github.com/user-attachments/assets/83623f75-46e4-477e-85e4-9eed607812ed" />
 
 # Parte 6 · Pruebas de ataque y defensa
 ## 6.1 La ruta no es un control de acceso
 
+<img width="807" height="212" alt="image" src="https://github.com/user-attachments/assets/b9365d04-b403-498c-a628-840c16a855a7" />
+
+<img width="691" height="207" alt="image" src="https://github.com/user-attachments/assets/54fca2f0-c4d5-4057-b20c-0bc5b2847ade" />
+
+<img width="711" height="220" alt="image" src="https://github.com/user-attachments/assets/6db504a8-ec12-4bc3-8b7b-df2befb66d0c" />
+
+<img width="793" height="52" alt="image" src="https://github.com/user-attachments/assets/11c5a429-7d97-44fc-bdf0-973bf8226ccb" />
+
+<img width="817" height="167" alt="image" src="https://github.com/user-attachments/assets/948f9475-3b4c-4cfa-9eb0-c3179293cf24" />
+
+**Explicación:** El cliente llega al HMI (10.0.20.20) porque la cadena forward de nftables en la pasarela DMZ-VPN autoriza explícitamente el tráfico ICMP y SSH desde la interfaz tun0 hacia esa dirección IP, mientras que bloquea el acceso a SRV-cA (10.0.20.30) al aplicar una política por defecto drop sonre cualquier destino no permitido (además de que SRV-CA permanece apagada por seguirdad).
 
 ## 6.2 Qué ve un atacante en el cable
+**1- tcmpdump:**
 
+<img width="697" height="446" alt="image" src="https://github.com/user-attachments/assets/709b0367-6c59-44e6-b7de-f883fa2c89fd" />
 
+<img width="556" height="80" alt="image" src="https://github.com/user-attachments/assets/7363d5c0-2c91-4e48-a922-2f97e6d1cc24" />
+
+**2- tcmpdump:**
+
+<img width="970" height="262" alt="image" src="https://github.com/user-attachments/assets/cbe68c22-ff7c-4bea-b6dc-d1483d783bb3" />
+
+**Explicación:** En al interfaz externa, el tráfico viaja cifrado por OpenVPN (solo se observan paquetes UDP al puerto 1194 entre IPs externas), lo que garantiza la confidencialidad al ocultar los datos y la IP privada del HMI (10.0.20.30). Por el contrario en tun0 la pasarela DMZ-VPN ya ha descifrado los paquete para enrutarlos, dejando visibles las direcciones internas reales (10.8.0.2 -> 10.0.20.20) y las cabeceras SSH (puerto 22).
 
 ## 6.3 Revocar un certificado
 
