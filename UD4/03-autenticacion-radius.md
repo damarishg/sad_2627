@@ -91,14 +91,28 @@ Ahora me pide un usuario y contraseña para poder acceder:
 
 | Prueba | Qué cambias | Lo que ves en el cliente |	Lo que ves en el servidor |
 |--------|-------------|--------------------------|---------------------------|
-| Contraseña mala |	Usuario correcto, contraseña incorrecta	| 
-| Usuario inexistente	| Un usuario que no está en authorize	| 
-| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después) | 
-| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | 
+| Contraseña mala |	Usuario correcto, contraseña incorrecta	| AUTH: Recived control message: AUTH_FAILED | Passwords don't march / [pap] = reject |
+| Usuario inexistente	| Un usuario que no está en authorize	| AUTH: Recived control message: AUTH_FAILED | Contraseña no econtrada para el usuario / Auth_Type no econtrado (no existe en autorize y delvuelve Access-Reject) |
+| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después) | TLS Key negotiation failed y TLS Handshake failed | Al no conectarse no aparece nada |
+| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | AUTH: Recived control message: AUTH_FAILED | No aparece nada porque el servicio freeradius está inactivo |
+
+Radius caído:
+
+<img width="712" height="77" alt="image" src="https://github.com/user-attachments/assets/13843082-d8ce-4477-b9e9-79284f8cfc50" />
 
 
 ## 3.3 Una sorpresa: ¿quién es quién?
+La conexión se establece con normalidad, pero en el log de DMZ-VPN la sesión queda asociada al nombre del certificado del tecnico03 y no al usuario RADIUS autenticado (tecnico02):
 
+<img width="1337" height="242" alt="image" src="https://github.com/user-attachments/assets/e7cb018a-fd65-4da9-b5a2-211be3ee9127" />
+
+**¿Es un fallo de la configuración o es el comportamiento esperado?**
+
+Es el comportamiento esperado por defecto. OpenVPN valida dos identidades independientes (Cretificado TLS y credenciales Radius), peor no exige que coincidan y toma por defecto el Common Name del certificado como identificador de la sesión.
+
+**¿Qué problema de seguridad crea?**
+
+Crea pérdida de trazabilidad y suplantación de identidad en los registros. Si un usuario usa el certificado de otro con sus credenciales RADIUS, toda su actividad dentro de la VPN quedará bajo el nombre del propietario del certificado dificultado las auditorías de seguridad.
 
 # Parte 4 · Accounting: el registro de quién entró y cuándo
 
