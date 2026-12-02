@@ -89,6 +89,12 @@ Ahora me pide un usuario y contraseña para poder acceder:
 
 ## 3.2 Casos que deben fallar
 
+| Prueba | Qué cambias | Lo que ves en el cliente |	Lo que ves en el servidor |
+|--------|-------------|--------------------------|---------------------------|
+| Contraseña mala |	Usuario correcto, contraseña incorrecta	| 
+| Usuario inexistente	| Un usuario que no está en authorize	| 
+| Sin contraseña | Quita auth-user-pass de cliente.conf (y devuélvelo después) | 
+| RADIUS caído | sudo systemctl stop freeradius en srv-radius, y conecta con todo correcto | 
 
 
 ## 3.3 Una sorpresa: ¿quién es quién?
