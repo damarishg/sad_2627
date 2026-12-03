@@ -115,7 +115,40 @@ Es el comportamiento esperado por defecto. OpenVPN valida dos identidades indepe
 Crea pérdida de trazabilidad y suplantación de identidad en los registros. Si un usuario usa el certificado de otro con sus credenciales RADIUS, toda su actividad dentro de la VPN quedará bajo el nombre del propietario del certificado dificultado las auditorías de seguridad.
 
 # Parte 4 · Accounting: el registro de quién entró y cuándo
+* **Usuario:** tecnico02
+* **Hora:** 7:18:05 - 7:18:57
+* **IP Túnel:** 10.8.0.2
 
+<img width="580" height="592" alt="image" src="https://github.com/user-attachments/assets/d59756d6-63c9-42b2-a597-8ebda5da649d" />
+
+**Su utilidad en un análisis forense:** En un análisis forense sirve para recopilar pruebas y reconstruir la línea temporal de un incidente, porque deja guardado en el servidor qué usuario usó la IP x.x.x.x y en qué horario exacto estuvo conectado.
 
 # Parte 5 · La última prueba: certificado revocado
+
+**Paso 1:** Revocar el certificado tecnico03 y general la nueva lista CRL (SRV-CA)
+
+<img width="477" height="48" alt="image" src="https://github.com/user-attachments/assets/507268aa-bf27-43f4-99fa-3f3157586872" />
+
+<img width="412" height="50" alt="image" src="https://github.com/user-attachments/assets/287fabfd-679f-42e3-8278-5199ef0b125d" />
+
+**Paso 2:** Pasar el nuevo crl.pem a DMZ-VPN
+
+<img width="601" height="65" alt="image" src="https://github.com/user-attachments/assets/0ffe27f2-8cf0-4048-94ff-4ace347b460a" />
+
+**Paso 3:** Mover el.pem a la carpeta definitiva
+
+<img width="562" height="57" alt="image" src="https://github.com/user-attachments/assets/7c1eae1c-d644-4448-8dcc-cdddc8218321" />
+
+**Paso 4:** Ajustar los permisoso y reiniciar OpenVPN
+
+<img width="522" height="72" alt="image" src="https://github.com/user-attachments/assets/4557f5a5-01c4-44b1-84d8-e35de812c520" />
+
+**Paso 5:** Intentar conectarme a la VPN con el cliente
+
+<img width="711" height="56" alt="image" src="https://github.com/user-attachments/assets/3adbdcaa-2cab-4174-a90b-b223fcdb3e7c" />
+
+**CLIENTE**
+
+<img width="652" height="80" alt="image" src="https://github.com/user-attachments/assets/485200c2-d5cf-4dbf-ba38-3674102ca0f0" />
+
 
