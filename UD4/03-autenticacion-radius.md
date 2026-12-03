@@ -151,4 +151,12 @@ Crea pérdida de trazabilidad y suplantación de identidad en los registros. Si 
 
 <img width="652" height="80" alt="image" src="https://github.com/user-attachments/assets/485200c2-d5cf-4dbf-ba38-3674102ca0f0" />
 
+**DMZ-VPN**
 
+<img width="967" height="117" alt="image" src="https://github.com/user-attachments/assets/8d4228f0-ee79-47fd-b2c3-eb724ad89ff7" />
+
+**SRV-RADIUS**
+
+<img width="972" height="230" alt="image" src="https://github.com/user-attachments/assets/aa38d1d3-0782-47fe-ab15-7c55b318cb81" />
+
+**Explicación:** SRV-RADIUS no llegó a recibir ninguna petición. Esto ocurre porque OpenVPN comprueba la identidad en dos pasos: 1º verifica que el certificado digital sea válido y solo después envía el usuario y la contraseña a RADIUS. Como DMZ-VPN detecta en el primer paso que el certificado tecnico03 está revocado en crl.pem, corta lac onexión durante el saludo TLS y nunca llega a consultar a SRV-RADIUS.
