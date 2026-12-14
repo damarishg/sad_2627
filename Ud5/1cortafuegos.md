@@ -13,10 +13,13 @@
 ```
 📌 sudo nft add rule inet practica input ct state established,related accept
 📌 sudo nft add rule inet practica input iifname "enp0s3" accept
-📌 sudo nft add rule inet practica input ip saddr 203.0.113.50 accept
+📌 sudo nft add rule inet practica input ip saddr 203.0.113.50 tcp dport 22 accept
 📌 sudo nft add rule inet practica input icmp type echo-request accept
 📌 sudo nft add rule inet practica input udp dport 1194 accept 
 ```
+La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había equivocado y he tenido que borrarla y volver a crearla.
+
+<img width="635" height="202" alt="image" src="https://github.com/user-attachments/assets/c40635b2-1856-49c7-9947-3f4a63b4f336" />
 
 **¿qué habría pasado si hubieras puesto policy drop antes de la regla 2?** 
 
@@ -24,12 +27,16 @@
 
 | Prueba	| Resultado esperado	| Resultado obtenido |
 |---------|---------------------|--------------------|
-| ping | 
-| ssh (22) | 
-| puerto 80 | 
+| ping | Permitido | Permitido, 2 paquetes enviado y 0 perdidos |
+| ssh (22) | Permitido | Acceso permitido |
+| puerto 80 | No permitido | No permitido (filtered) |
+
+<img width="681" height="208" alt="image" src="https://github.com/user-attachments/assets/fb818a12-3371-4613-9576-f896ddd26789" />
+
+**Qué significa filtered:** Significa que el escáner ha enviado paquetes al puerto pero no ha recibido ninguna respuesta (ni aceptado ni rechazo), no avisa por el policy drop.
 
 
-Pega la salida de nmap y explica con tus palabras qué significa filtered.
+
 
 # Parte B · Cortafuegos de paso (cadena forward)
 ## B.1 Listado de reglas
