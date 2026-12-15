@@ -183,6 +183,11 @@ CURL puerto 8080:
 
 2- Usa sudo nft list ruleset (con los contadores) y tcpdump en srv-hmi para localizar cada error. Hay más de uno, y alguno solo se ve después de arreglar el anterior.
 
+**Error 1:** El contador está a 0 porque cliente entra por la tarjeta externa enp0s8 ($EXT), pero la regla solo deja pasar SSH por la interna enp0s3 ($LAN). Al no coincidir, el cortafuegos descarta la conexión.
+
+**Error 2:** Regla drop colocada antes del accept (chain forward). Al poner primero la regla drop en la red y después poner el accept en una ip concreta de la red se le deniega el acceso porque las reglas van en cascada, al cumplirse una ya no sigue.
+<img width="792" height="182" alt="image" src="https://github.com/user-attachments/assets/6c59e1ae-56f7-45ec-91dd-7d8619d8f793" />
+
 # Preguntas de reflexión
 ## 1- ¿Por qué las reglas que protegen a srv-hmi van en forward y no en input?
 
