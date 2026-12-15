@@ -133,12 +133,55 @@ La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había
 **DPT (21):** Puerto de destino.
 
 # Parte C · Fichero y persistencia
+1- Genera un fichero con tus reglas finales en dmz-vpn, ~/practica4.nft, con esta estructura (completa lo que falta con tu tabla A + B):
 
+<img width="722" height="340" alt="image" src="https://github.com/user-attachments/assets/efaa4cdf-81c3-47c4-a19d-8fb5b3d7dea6" />
 
+2- Comprueba la sintaxis sin aplicar: sudo nft -c -f ~/practica4.nft
+
+<img width="401" height="56" alt="image" src="https://github.com/user-attachments/assets/78b62c59-0ffb-496c-87c0-f3718790716a" />
+
+3- Introduce un error a propósito (una palabra mal escrita), vuelve a comprobar y pega el mensaje. Corrígelo.
+
+Error:
+
+<img width="760" height="96" alt="image" src="https://github.com/user-attachments/assets/935fdfa2-3ec2-4641-9278-35f3d938c8d9" />
+
+Corregido:
+
+<img width="423" height="58" alt="image" src="https://github.com/user-attachments/assets/3e818c7f-be30-483c-8781-26c4b3c1e1e4" />
+
+4- Cárgalo: sudo nft -f ~/practica4.nft y repite una prueba de la parte A y otra de la B.
+
+Prueba Parte A:
+
+<img width="635" height="190" alt="image" src="https://github.com/user-attachments/assets/9ec4b962-0c26-467c-bcb9-671665ec38f5" />
+
+Prueba Parte B:
+
+<img width="692" height="192" alt="image" src="https://github.com/user-attachments/assets/286ac1f4-7e7e-4d62-aac0-b4257caca468" />
+
+5- Responde: ¿qué ventaja tiene cargar el fichero entero frente a ir añadiendo reglas una a una?
+
+Cargar el fichero entero aplica a todas las reglas en un solo paso, evitando estados intermedios inseguros o cortes (como perder el acceso SSH antes de permitirlo). Además, permite validar previamente la sintaxis con nft -c -f sin afectar al tráfico. limpia reglas antiguas mediante flush ruleset y facilita su mantenimiento y persistencia tras reiniciar el sistema.
 
 # Parte D · Caza de errores
+1-Carga el fichero y anota los síntomas desde cliente: ping, ssh/nmap al 22 y web al 8080.
+
+Ping a DMS-VPN:
+
+<img width="705" height="187" alt="image" src="https://github.com/user-attachments/assets/2233591d-fd3a-4e71-915d-e3994fbc8942" />
+
+NMAP al puerto 22:
+
+<img width="765" height="158" alt="image" src="https://github.com/user-attachments/assets/1c4164c7-b499-42f2-b0bb-39ee70c4d3a6" />
+
+CURL puerto 8080:
+
+<img width="896" height="60" alt="image" src="https://github.com/user-attachments/assets/9a169850-2336-4bd8-a1cb-a558a6753d39" />
 
 
+2- Usa sudo nft list ruleset (con los contadores) y tcpdump en srv-hmi para localizar cada error. Hay más de uno, y alguno solo se ve después de arreglar el anterior.
 
 # Preguntas de reflexión
 ## 1- ¿Por qué las reglas que protegen a srv-hmi van en forward y no en input?
