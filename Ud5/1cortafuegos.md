@@ -36,28 +36,101 @@ La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había
 **Qué significa filtered:** Significa que el escáner ha enviado paquetes al puerto pero no ha recibido ninguna respuesta (ni aceptado ni rechazo), no avisa por el policy drop.
 
 
-
-
 # Parte B · Cortafuegos de paso (cadena forward)
 ## B.1 Listado de reglas
 
+| # |	Origen	| Destino |  Protocolo / puerto	| Acción |
+|---|---------|---------------------|--------|---------|
+| 1 | cualquiera (conexiones ya aceptadas)	| cualquiera | estado established,related	| accept |
+| 2 | ip saddr 203.0.113.50 (cliente) | ip daddr 10.0.20.20 (srv-hmi) | tcp dport 8080 | accept |
+| 3 | ip saddr 203.0.113.50 | ip daddr 10.0.20.20 (srv-hmi)  | icmp type echo-request | accept |
 
 ## B.2 Escribirlas
+```
+1- 📌 sudo nft add chain inet practica forward '{ type filter hook forward priority 0 ; policy accept ; }'
+2- 📌 sudo nft add rule inet practica forward ct state established,related accept
+3- 📌 sudo nft add rule inet practica forward ip saddr 203.0.113.50 ip daddr 10.0.20.20 tcp dport 8080 accept
+4- 📌 sudo nft add rule inet practica forward ip saddr 203.0.113.50 ip daddr 10.0.20.20 icmp type echo-request accept
+5- 📌 sudo nft add chain inet practica forward '{ policy drop ; }'
+6- 📌 sudo nft -a list ruleset
+```
 
+`📌 curl -m 5 http://10.0.20.20:8080/`
+<img width="777" height="120" alt="image" src="https://github.com/user-attachments/assets/d86842f1-5656-4843-9bf0-2b161914a6c1" />
+
+`📌 ping -c 2 10.0.20.20`
+
+<img width="667" height="90" alt="image" src="https://github.com/user-attachments/assets/ab8bfc61-9780-4a58-b011-de5c173b9ee7" />
+
+`📌 nmap -Pn -p 22,8080 10.0.20.20`
+
+<img width="336" height="107" alt="image" src="https://github.com/user-attachments/assets/be14efc8-7580-49af-acc7-30407c383ebf" />
+
+
+<img width="670" height="120" alt="image" src="https://github.com/user-attachments/assets/72b06935-2735-4c8c-b1b8-5d3d1a515971" />
 
 ## B.3 Qué pasa si falta la regla de estado
+1- En srv-hmi, deja tcpdump escuchando:
+`📌 sudo tcpdump -ni any tcp port 8080`
 
+2- En dmz-vpn, borra solo la regla 1 (las respuestas). Para ello necesitas su handle:
+`📌 sudo nft delete rule inet practica forward handle 9` (ct state)
+
+<img width="605" height="61" alt="image" src="https://github.com/user-attachments/assets/4ec7a4a8-6eb1-4e0b-b32b-1a633d844d65" />
+
+3- En cliente:: 📌 curl -m 5 http://10.0.20.20:8080/
+
+<img width="605" height="67" alt="image" src="https://github.com/user-attachments/assets/f8efb049-3115-4832-b5db-a4293621f1b4" />
+
+**¿Qué ve el cliente?** Ve un mensaje de tiempo de espera agotado.
+
+**¿Qué ves en tcpdump?** Se ve que a srv-hmi le llega la petición del cliente y que el servidor intenta contestarle (Flags [S.] desde su puerto 8080 hacia la IP del cliente (203.0.113.50).
+
+**¿Llega el SYN a srv-hmi?**  Sí, llega porque en dmz-vpn sigue activa la regla accept qie deja pasar el tráfico hacia el puerto 8080 de srv-hmi.
+
+**¿Qué hace srv-hmi y por qué no llega la respuesta?** srvi-hmi acepta la conexión y envía la respuesta de vuelta hacia el cliente. Pero al borrar la regla de established,related (la regla de las respuestas) de dmz-vpn ya no hay ninguna regla que permita ese tráfico de vuelta y dmz-vpn lo bloquea por el policy drop.
+
+<img width="1305" height="43" alt="image" src="https://github.com/user-attachments/assets/b539dd16-d7c3-4171-9a53-7427b6308c50" />
+
+4- Vuelve a insertar la regla al principio de la cadena (nft insert rule ...) y comprueba que vuelve a funcionar.
+
+`📌 sudo nft insert rule inet practica forward ct state established,related accept`
+
+<img width="792" height="120" alt="image" src="https://github.com/user-attachments/assets/0638fc75-fe3a-41d1-a56a-af3d46055ac9" />
 
 ## B.4 DROP frente a REJECT
-| Acción |	curl: ¿cuánto tarda? ¿qué error?	| nmap: estado del puerto |
-| drop	| 
-| reject | 
-| reject with tcp reset | 
+**DROP:** 📌 sudo nft add rule inet practica forward ip saddr 203.0.113.50 ip daddr 10.0.20.20 tcp dport 22 drop
 
+| Acción |	curl: ¿cuánto tarda? ¿qué error?	| nmap: estado del puerto |
+|--------|------------------------------------|-------------------------|
+| drop	| Tarda 5,029 s y aparece Connection timed out | Filtered |
+| reject | Tarda 0,02 y aparece Failed to connect to 10.0.20.20 port 22 | Closed |
+| reject with tcp reset | Tarda 0,02 y  aparece Failed to connect to 10.0.20.20 | Closed |
+
+**¿Cuál de las tres elegirías hacia Internet?** Elegiría drop porque así si un atacante intenta conectarse al puerto no le aparece un error de fallo de conexión sino un tiempo de espera agotado y al escanear puertos  no le aparezca cerrado sino Filtered.
+
+**¿Y hacia los usuarios de la LAN?** Elegiría reject porque son si los usuarios de la red intentan acceder a un puerto bloqueado es mejor que reciban el error de conexión al momento. Además, así es más fácil distinguir si un servicio se ha caído o si lo está bloqueando el cortafuegos.
 
 ## B.5 Contadores y registro
+`📌 sudo nft add rule inet practica forward limit rate 5/minute log prefix '"FW-DROP-FWD: "' counter
+`
+
+<img width="890" height="173" alt="image" src="https://github.com/user-attachments/assets/7d353ade-325c-4ed7-abe3-d9adb2465c3f" />
+
+<img width="1293" height="42" alt="image" src="https://github.com/user-attachments/assets/21693db4-2a69-4509-8464-53ff2d20d4ec" />
 
 
+**IN (enp0s8):** Interfaz de red de dmz-vpn por la que entra el paquete (interaz de la misma red que el cliente).
+
+**OUT (enp0s3):** Interfaz de salida por la que el kernel de dmz-vpn enruta el paquete hacia 10.0.20.20 (ruta por defecto hacia la red 10.0.20.0/24).
+
+**SRC (203.0.113.50):** IP de origen del paquete (cliente).
+
+**DST (10.0.20.20):** IP de destino.
+
+**PROTO (TCP):** Protocolo de nivel de transporte usado.
+
+**DPT (21):** Puerto de destino.
 
 # Parte C · Fichero y persistencia
 
