@@ -44,6 +44,7 @@ La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había
 | 1 | cualquiera (conexiones ya aceptadas)	| cualquiera | estado established,related	| accept |
 | 2 | ip saddr 203.0.113.50 (cliente) | ip daddr 10.0.20.20 (srv-hmi) | tcp dport 8080 | accept |
 | 3 | ip saddr 203.0.113.50 | ip daddr 10.0.20.20 (srv-hmi)  | icmp type echo-request | accept |
+| 4 | cualuiera | | | policy | drop |
 
 ## B.2 Escribirlas
 ```
@@ -55,7 +56,10 @@ La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había
 6- 📌 sudo nft -a list ruleset
 ```
 
+**Desde el cliente:**
+
 `📌 curl -m 5 http://10.0.20.20:8080/`
+
 <img width="777" height="120" alt="image" src="https://github.com/user-attachments/assets/d86842f1-5656-4843-9bf0-2b161914a6c1" />
 
 `📌 ping -c 2 10.0.20.20`
@@ -185,15 +189,56 @@ CURL puerto 8080:
 
 **Error 1:** El contador está a 0 porque cliente entra por la tarjeta externa enp0s8 ($EXT), pero la regla solo deja pasar SSH por la interna enp0s3 ($LAN). Al no coincidir, el cortafuegos descarta la conexión.
 
-**Error 2:** Regla drop colocada antes del accept (chain forward). Al poner primero la regla drop en la red y después poner el accept en una ip concreta de la red se le deniega el acceso porque las reglas van en cascada, al cumplirse una ya no sigue.
+**Error 2:** Regla drop colocada antes del accept (chain forward). Al poner primero la regla drop en la red y después poner el accept en una ip concreta de la red se le deniega el acceso porque las reglas van en cascada, al cumplirse una (la primera con drop) ya no sigue.
+
+**Error 3:** A la cadena forward le falta la regla de estado established,related. Sin esta regla no tienes acceso al equipo por la regla policy drop ya que bloquea los paquetes de respuesta de vuelta hacia el cliente.
+
 <img width="792" height="182" alt="image" src="https://github.com/user-attachments/assets/6c59e1ae-56f7-45ec-91dd-7d8619d8f793" />
+
+3- Corrige uno por uno, probando tras cada cambio.
+
+**Error 1 corregido:** He cambiado $LAN por $EXT porque es la interfaz externa que conecta a la red 203.0.113.0/24
+
+<img width="551" height="135" alt="image" src="https://github.com/user-attachments/assets/09bca9a1-717c-41bf-a361-de491fe7b57d" />
+
+Prueba:
+
+<img width="682" height="172" alt="image" src="https://github.com/user-attachments/assets/a8c03415-ed02-4483-9b38-1a1454143ffb" />
+
+**Error 2 corregido:** He cambiado el orden de las reglas para que permita conectarse al puerto tcp 8080 desde el cliente y deniegue al resto de la red 203.0.113.0/24
+
+<img width="617" height="105" alt="image" src="https://github.com/user-attachments/assets/6c146268-dcf2-4fb2-b540-96ceea7bbda0" />
+
+Prueba:
+
+Cliente: En el cliente sigue dando error porque aún no está añadida la regla de estado.
+
+<img width="913" height="68" alt="image" src="https://github.com/user-attachments/assets/aa89d084-bf18-4e5c-aa7a-a5bbd87f96cd" />
+
+Servidor srv-hmi: Con tcpdump  se comprueba que  la petición (Flags [S]) desde el cliente (203.0.113.50) ya llega al puerto 8008 del server, demostrando que el Error 2 ya está resuelto, pero la respuesta de vuelta queda bloqueada en dmz-vpn al faltar la regla de estado.
+
+<img width="640" height="38" alt="image" src="https://github.com/user-attachments/assets/8d1b21f3-19b0-4cc5-9d87-d1ae98e09e1f" />
+
+**Error 3:** He añadido la regla de estado para que el cliente pueda acceder al puerto 8080 del servidor sr-hmi.
+
+<img width="650" height="137" alt="image" src="https://github.com/user-attachments/assets/f6c0b01a-03d5-4be9-a842-9a1973e0d58d" />
+
+Prueba:
+
+<img width="551" height="166" alt="image" src="https://github.com/user-attachments/assets/cb23a18a-df42-4754-ae14-f516dd8c62f7" />
+
+**Restauración:**
+```
+1- 📌 $ sudo nft flush ruleset
+2- 📌 $ sudo nft -f ~/ruleset-p2.nft
+```
 
 # Preguntas de reflexión
 ## 1- ¿Por qué las reglas que protegen a srv-hmi van en forward y no en input?
+Porque dmz-vpn es el que actúa como cortafuegos y esas reglas no van para la propia máquina (input) si no para otra, por eso las teglas de srv-hmi van en forward.
 
 ## 2- ¿Qué significa que "el primer veredicto gana"? Pon un ejemplo de tu práctica.
-
-
+Significa que la primera regla que se cumple es la que se aplica. Por ejemplo en  la parte D primero estaba la regla de drop para la red 203.0.113.0/24 y justo después la regla accept para la IP 203.0.113.50, al estar primero el drop y ser una IP de la regla denegada no pasa a la siguiente y se rechaza.
 
 ## 3- En B.3 el fallo se ve en el servidor y no en el cliente. ¿Qué herramienta usaste para verlo y por qué es importante saber dónde mirar?
 
