@@ -136,6 +136,8 @@ La regla del SSH aparece en el handle 7 y no el 4 porque al escribirla me había
 
 **DPT (21):** Puerto de destino.
 
+**Qué cuenta el counter:** Lleva una cuenta de los pauetes que cumplen el límite de 5/minutos, si envían 10 en un minuto solo cuenta las 5 primeros.
+
 # Parte C · Fichero y persistencia
 1- Genera un fichero con tus reglas finales en dmz-vpn, ~/practica4.nft, con esta estructura (completa lo que falta con tu tabla A + B):
 
@@ -241,19 +243,15 @@ Porque dmz-vpn es el que actúa como cortafuegos y esas reglas no van para la pr
 Significa que la primera regla que se cumple es la que se aplica. Por ejemplo en  la parte D primero estaba la regla de drop para la red 203.0.113.0/24 y justo después la regla accept para la IP 203.0.113.50, al estar primero el drop y ser una IP de la regla denegada no pasa a la siguiente y se rechaza.
 
 ## 3- En B.3 el fallo se ve en el servidor y no en el cliente. ¿Qué herramienta usaste para verlo y por qué es importante saber dónde mirar?
-
-
+He usado la herramienta tcpdump en srv-hmi para ver el fallo. Es importante saber dónde mirar porque en el cliente solo ves que da timeout y no sabes que está pasando realmente, mientras que al mirarlo en el server ves que la petición llega y responde. Así, en un entorno real sabes dónde actuar y ves que el fallo no es del servidor, sino de dmz-vpn que no permite la vuelta del paquete.
 
 ## 4- ¿Qué diferencia hay entre nmap mostrando filtered y closed? ¿Qué información le das a un atacante en cada caso?
+Filtered no te dice si el puerto está cerrado, si el servidor está caído o cualquier otro tipo de información acerca del servidor, mientras que Closed te dice que el puerto está cerrado, ya sea para todos o para X IP o red.
 
-
+Con filtered no le das ninguna pista al atacante. Con Closed, en cambio, le confirmas que el servidor está encendido y accesible, sabe que hay un equipo respondiendo y termina el escaneo mucho más rápido para centrar sus ataques en otros puertos que sí estén abiertos.
 
 ## 5- Si mañana añades un servicio nuevo en srv-hmi, ¿qué tendrías que tocar en el cortafuegos? ¿Y si lo olvidas?
-
+Tendría que añadir una regla accept en la cadena forward de dmz-vpn permitiendo el tráfico hacia 10.0.20.20 en el nuevo puerto y protocolo. Si lo olvidom como forward tiene policy drop, el cortafuegos bloqueará las peticiones en silencio y a los clientes les dará timeout.
 
 ## 6- ¿Por qué se comprueba un fichero con nft -c antes de cargarlo?
-
-
-
-
-
+Porque nft -c revisa la sintaxis del fichero sin aplicarlo en el sistema. Así puede detectar y corregir cualquier fallo en la configuración antes de cargarla evitando que el cortafuegos quede a medias o te corte la conexión si el archivo falla a mitad.
